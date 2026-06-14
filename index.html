@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taskify — Daily Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="ticket-bg" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark">✓</span>
+        <div>
+          <h1>Taskify</h1>
+          <p class="tagline">Punch in. Get it done. Punch out.</p>
+        </div>
+      </div>
+      <div class="stamp" id="dateStamp"></div>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- New task ticket -->
+    <section class="card new-task-card" aria-labelledby="newTaskHeading">
+      <div class="card-head">
+        <span class="eyebrow">New ticket</span>
+        <h2 id="newTaskHeading">Add a task</h2>
+      </div>
+
+      <form id="taskForm" novalidate>
+        <div class="field">
+          <label for="title">Title <span class="required">*</span></label>
+          <input type="text" id="title" name="title" placeholder="e.g. Write project proposal" maxlength="120" required />
+        </div>
+
+        <div class="field">
+          <label for="description">Details</label>
+          <textarea id="description" name="description" rows="3" placeholder="Any notes about this task..."></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="dueDate">Due date</label>
+            <input type="date" id="dueDate" name="dueDate" />
+          </div>
+
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="pending">Pending</option>
+              <option value="in-progress">In progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="formErrors" class="form-errors" role="alert" hidden></div>
+
+        <button type="submit" class="btn-primary">
+          <span class="btn-icon">＋</span> Add task
+        </button>
+      </form>
+    </section>
+
+    <!-- Task list -->
+    <section class="card list-card" aria-labelledby="listHeading">
+      <div class="card-head list-card-head">
+        <div>
+          <span class="eyebrow">Your tickets</span>
+          <h2 id="listHeading">Tasks</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filter tasks by status">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="pending">Pending</button>
+          <button class="filter-btn" data-filter="in-progress">In progress</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+      </div>
+
+      <div id="taskList" class="task-list">
+        <!-- Tasks render here -->
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <p class="empty-title">No tasks here.</p>
+        <p class="empty-sub">Add one above and it'll show up on your board.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Edit modal -->
+  <div id="editModal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editHeading">
+      <div class="card-head">
+        <span class="eyebrow">Edit ticket</span>
+        <h2 id="editHeading">Edit task</h2>
+      </div>
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <div class="field">
+          <label for="editTitle">Title <span class="required">*</span></label>
+          <input type="text" id="editTitle" maxlength="120" required />
+        </div>
+        <div class="field">
+          <label for="editDescription">Details</label>
+          <textarea id="editDescription" rows="3"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="editDueDate">Due date</label>
+            <input type="date" id="editDueDate" />
+          </div>
+          <div class="field">
+            <label for="editStatus">Status</label>
+            <select id="editStatus">
+              <option value="pending">Pending</option>
+              <option value="in-progress">In progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div id="editFormErrors" class="form-errors" role="alert" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelEdit">Cancel</button>
+          <button type="submit" class="btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

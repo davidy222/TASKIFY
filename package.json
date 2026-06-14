@@ -1,0 +1,13 @@
+{
+  "name": "taskify",
+  "version": "1.0.0",
+  "description": "Taskify - a full-stack task manager (CRUD) built with Express and vanilla JS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
